@@ -32,14 +32,22 @@ assert.equal(await page.locator('[data-mode=mic]').getAttribute('aria-pressed'),
 await page.locator('#level').press('Home');
 assert.equal(await page.locator('#value').textContent(),'0%');
 assert.match(await page.locator('#middle').getAttribute('style'),/0.12/);
+await page.locator('#level').press('End');
 await page.locator('[data-mode=music]').click();
+assert.equal(await page.locator('#middle').evaluate(el=>el.style.opacity),'1');
+assert.notEqual(await page.locator('#left').evaluate(el=>el.style.opacity),await page.locator('#right').evaluate(el=>el.style.opacity));
 await page.locator('#level').focus();await page.keyboard.press('ArrowRight');
 assert.equal(await page.locator('#value').textContent(),'117 BPM');
 for(const mode of ['mic','voice','music']){
  const button=page.locator('[data-mode='+mode+']');await button.click();assert.equal(await button.getAttribute('aria-pressed'),'true');
  assert.equal(await page.locator('#level').isDisabled(),false);
- assert.equal(await page.locator('#middle ellipse').first().getAttribute('fill'),'url(#'+({mic:'peach',voice:'blue',music:'rose'})[mode]+')');
+ assert.equal(await page.locator('#middle ellipse').first().getAttribute('fill'),'url(#'+({mic:'peach',voice:'blue',music:'peach'})[mode]+')');
 }
+await page.getByRole('button',{name:'Play preview'}).click();
+const sample=()=>page.locator('.pool').evaluateAll(ls=>ls.map(l=>l.style.opacity));
+const first=await sample();
+await page.waitForFunction(prev=>Array.from(document.querySelectorAll('.pool')).every((l,i)=>l.style.opacity!==prev[i]),first,{timeout:3000});
+await page.getByRole('button',{name:'Pause preview'}).click();
 await page.locator('nav a[href="#sync"]').click();
 for(const s of await page.locator('summary').all()){await s.focus();await page.keyboard.press('Enter')}
 assert.equal(await page.locator('details[open]').count(),3);

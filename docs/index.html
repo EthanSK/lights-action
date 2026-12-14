@@ -27,7 +27,7 @@
 <div class="intro">
 <p class="kicker">Philips Hue · macOS</p>
 <h1 id="title">Meet your lights.<br>Let the room<br>match your<br><em>mind’s theatre.</em></h1>
-<p class="lead">Think out loud and a lamp brightens with your voice. When Codex replies, it changes colour. Put on a song and the light follows the music.</p>
+<p class="lead">Think out loud and a lamp brightens with your voice. When Codex replies, it changes colour. Put on a song and the other lights follow the music.</p>
 <a href="#demo" class="cta">See how it reacts <span aria-hidden="true">↗</span></a>
 </div>
 <div class="deck" id="demo" tabindex="-1">
@@ -105,9 +105,9 @@
 <div class="wrap split">
 <div><p class="kicker">Inside the Mac app</p><h2>What should<br>the room<br>react to?</h2><p class="summary">Choose your microphone, Codex replies, Spotify or any combination. Mic Light is a private Mac app. You can try the preview here, but there’s no public download yet.</p></div>
 <div class="steps">
-<article><h3>Choose the lights</h3><p>On an Apple silicon Mac with macOS 15 or later, open Mic Light from the waveform in the menu bar. Choose one room or use an accent in each eligible room. A manual change stops the effect.</p></article>
+<article><h3>Choose the lights</h3><p>On an Apple silicon Mac with macOS 15 or later, open Mic Light from the waveform in the menu bar. Choose one room or all eligible rooms. A manual change stops the effect.</p></article>
 <article><h3>Think out loud</h3><p>Allow microphone access to see the light rise and fall as you talk. Turn on reply lighting for a second colour when Codex speaks during a Voice call. If you talk over a reply, the light follows you.</p></article>
-<article><h3>Turn on Spotify lighting</h3><p>Play music in the Spotify desktop app on this Mac. Allow system audio access. Mic Light listens for rhythm and changes in bass, mids and treble. When the beat gets hard to follow, the lights move more slowly.</p></article>
+<article><h3>Turn on Spotify lighting</h3><p>Play music in the Spotify desktop app on this Mac. Allow system audio access. With the microphone on, one light in each room stays with your voice. The rest follow the rhythm, bass, mids and treble. Pause the song and those lights return to their original colours. When the beat gets hard to follow, the lights move more slowly.</p></article>
 
 </div>
 </div>
@@ -115,7 +115,7 @@
 <section class="wrap split lower" id="sync">
 <div><p class="kicker">Timing and access</p><h2>Keep the<br>sound intact.</h2></div>
 <div>
-<details open><summary>How do the lights stay in time?</summary><p>Mic Light predicts the next beat. Increase Beat lead if the lights arrive late. The initial 120 ms is an estimate. Your bridge, bulbs and speakers all affect timing. The app never delays playback.</p></details>
+<details open><summary>How do the lights stay in time?</summary><p>Mic Light predicts the next beat. Increase Beat lead if the lights arrive late. Reduce it if they arrive early. The initial 120 ms is an estimate. Your bridge, bulbs and speakers all affect timing. The app never delays playback.</p></details>
 <details><summary>What does the private build need?</summary><p>A Hue Bridge and compatible colour lights, Node.js 22 or later and a configured local Hue adapter. The adapter and household settings stay private. Spotify Connect on another device and browser playback aren’t captured.</p></details>
 <details><summary>What can Mic Light hear?</summary><p>Separate Mac audio taps follow Spotify and Codex. No recordings are saved. Microphone access is optional. Reply lighting also needs Accessibility access to confirm the call. Other Codex sounds can trigger it during a call.</p></details>
 <details><summary>Is H Chat required?</summary><p>No. Mic Light runs on its own. A compatible <a href="https://ethansk.github.io/hello-chat/">H Chat</a> build can control it while it’s running. If another controller has the lights, stop that effect before starting Mic Light.</p></details>
