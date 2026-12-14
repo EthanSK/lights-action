@@ -5,7 +5,7 @@ const level=byId('level'),play=byId('play'),motion=matchMedia('(prefers-reduced-
 const cues={
   mic:{name:'Voice',value:78,colour:'peach',caption:byId('caption').textContent},
   voice:{name:'Reply',value:70,colour:'blue',caption:'The same lamp changes colour when Codex replies during a call.'},
-  music:{name:'Tempo',value:116,colour:'peach',caption:'The middle light follows your voice. The other two follow Spotify.'}
+  music:{name:'Tempo',value:116,colour:'peach',caption:'The middle light follows your voice. The other two follow the music. Pause to hold their colours.'}
 };
 let mode='mic',playing=false,beat=0,speech=0,last=0,animation=0;
 function paint(){

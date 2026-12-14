@@ -48,6 +48,10 @@ const sample=()=>page.locator('.pool').evaluateAll(ls=>ls.map(l=>l.style.opacity
 const first=await sample();
 await page.waitForFunction(prev=>Array.from(document.querySelectorAll('.pool')).every((l,i)=>l.style.opacity!==prev[i]),first,{timeout:3000});
 await page.getByRole('button',{name:'Pause preview'}).click();
+const held=await page.locator('.pool').evaluateAll(ls=>ls.map(l=>l.getAttribute('style')));
+await page.waitForTimeout(340);
+assert.deepEqual(await page.locator('.pool').evaluateAll(ls=>ls.map(l=>l.getAttribute('style'))),held);
+assert.match(await page.locator('#setup').textContent(),/rekordbox/);
 await page.locator('nav a[href="#sync"]').click();
 for(const s of await page.locator('summary').all()){await s.focus();await page.keyboard.press('Enter')}
 assert.equal(await page.locator('details[open]').count(),3);
