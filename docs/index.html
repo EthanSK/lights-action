@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mic Light · Music and voice lighting for Mac</title>
-<meta name="description" content="See how Philips Hue lights can move with Spotify, your microphone and Codex Voice. Try the silent, interactive Mic Light demo.">
+<title>Mic Light · Responsive lighting for Mac</title>
+<meta name="description" content="Meet your lights. Let the room match your mind’s theatre. See how Philips Hue lights react to your voice, a reply from Codex or a song on Spotify.">
 <link rel="canonical" href="https://ethansk.github.io/mic-light/">
 <meta property="og:url" content="https://ethansk.github.io/mic-light/">
-<meta property="og:title" content="Mic Light · Let the room dance">
+<meta property="og:title" content="Mic Light · Meet your lights.">
 <meta property="og:type" content="website">
-<meta property="og:description" content="A Mac menu bar app for music and voice lighting. Try the silent room demo.">
+<meta property="og:description" content="Let the room match your mind’s theatre. Try a voice, a reply and a song in the silent preview.">
 <meta property="og:image" content="https://ethansk.github.io/mic-light/card.png">
-<meta property="og:image:alt" content="Mic Light. An illustrated apartment glows in peach and violet.">
+<meta property="og:image:alt" content="Meet your lights. Let the room match your mind’s theatre. A lamp casts warm light over a sofa.">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ethansk.github.io/mic-light/card.png">
@@ -26,14 +26,14 @@
 <section class="wrap stage" aria-labelledby="title">
 <div class="intro">
 <p class="kicker">Philips Hue · macOS</p>
-<h1 id="title">Let the<br>room <em>dance.</em></h1>
-<p class="lead">Give your lights a rhythm with Spotify. Watch them pick up your voice and change colour when Codex replies.</p>
-<a href="#demo" class="cta">Try the lights <span aria-hidden="true">↗</span></a>
+<h1 id="title">Meet your lights.<br>Let the room<br>match your<br><em>mind’s theatre.</em></h1>
+<p class="lead">Think out loud and a lamp brightens with your voice. When Codex replies, it changes colour. Put on a song and the light follows the music.</p>
+<a href="#demo" class="cta">See how it reacts <span aria-hidden="true">↗</span></a>
 </div>
 <div class="deck" id="demo" tabindex="-1">
 <div class="art">
 <svg viewBox="0 0 720 540" role="img" aria-labelledby="artTitle artDesc">
-<title id="artTitle">A listening room at dusk</title>
+<title id="artTitle">A room at dusk</title>
 <desc id="artDesc">A cutaway view of a sofa, a keyboard, a record player and a pair of speakers. The three lamps illustrate the selected source.</desc>
 <defs>
  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#34224f"/><stop offset="1" stop-color="#543066"/></linearGradient>
@@ -82,32 +82,33 @@
 <path stroke="#23152f" stroke-width="4" d="M175 105v46M362 39v38M559 105v57"/>
 <g fill="#ffb186"><path d="M137 166q38-59 76 0zM320 89q42-57 84 0zM524 176q35-57 70 0z"/></g>
 <g class="pool" id="left"><ellipse cx="175" cy="219" rx="162" ry="169" fill="url(#peach)"/><ellipse cx="175" cy="166" rx="36" ry="6" fill="#fff5c9"/></g>
-<g class="pool" id="middle"><ellipse cx="362" cy="140" rx="175" ry="154" fill="url(#rose)"/><ellipse cx="362" cy="89" rx="41" ry="6" fill="#fff4d5"/></g>
+<g class="pool" id="middle"><ellipse cx="362" cy="140" rx="175" ry="154" fill="url(#peach)"/><path d="M322 90L174 416Q362 471 550 416L402 90Z" fill="url(#peach)" opacity=".4"/><ellipse cx="362" cy="89" rx="41" ry="6" fill="#fff4d5"/></g>
 <g class="pool" id="right"><ellipse cx="559" cy="221" rx="148" ry="162" fill="url(#blue)"/><ellipse cx="559" cy="176" rx="34" ry="6" fill="#e7ffff"/></g>
 </svg>
 </div>
 <div class="controls">
 <div class="modes" role="group" aria-label="Preview source">
-<button type="button" aria-pressed="true" data-mode="music">Spotify</button>
-<button type="button" aria-pressed="false" data-mode="mic">Microphone</button>
-<button type="button" aria-pressed="false" data-mode="voice">Codex Voice</button>
+<button type="button" aria-pressed="true" data-mode="mic">Your voice</button>
+<button type="button" aria-pressed="false" data-mode="voice">Codex replies</button>
+<button type="button" aria-pressed="false" data-mode="music">Spotify</button>
 </div>
 <div class="transport">
 <button id="play" type="button">Play</button>
-<label for="tempo">Tempo</label><input id="tempo" type="range" min="72" max="170" value="116"><output for="tempo" id="bpm">116 BPM</output>
+<label for="level">Voice</label><input id="level" type="range" min="0" max="100" value="78"><output for="level" id="value">78%</output>
 </div>
-<p id="caption" aria-live="polite">Light moves from lamp to lamp with the beat.</p>
+<p id="caption" aria-live="polite">Move the slider to see how a whisper turns into a shout.</p>
 </div>
 </div>
 </section>
 <p class="wrap note">Silent simulation · No connection to your lights, microphone or Spotify.</p>
 <section id="setup" class="paper">
 <div class="wrap split">
-<div><p class="kicker">Inside the Mac app</p><h2>One room.<br>Three cues.</h2><p class="summary">Mic Light is a private Mac build. The interactive preview is available here. There’s no public download yet.</p></div>
+<div><p class="kicker">Inside the Mac app</p><h2>What should<br>the room<br>react to?</h2><p class="summary">Choose your microphone, Codex replies, Spotify or any combination. Mic Light is a private Mac app. You can try the preview here, but there’s no public download yet.</p></div>
 <div class="steps">
 <article><h3>Choose the lights</h3><p>On an Apple silicon Mac with macOS 15 or later, open Mic Light from the waveform in the menu bar. Choose one room or use an accent in each eligible room. A manual change stops the effect.</p></article>
+<article><h3>Think out loud</h3><p>Allow microphone access to see the light rise and fall as you talk. Turn on reply lighting for a second colour when Codex speaks during a Voice call. If you talk over a reply, the light follows you.</p></article>
 <article><h3>Turn on Spotify lighting</h3><p>Play music in the Spotify desktop app on this Mac. Allow system audio access. Mic Light listens for rhythm and changes in bass, mids and treble. When the beat gets hard to follow, the lights move more slowly.</p></article>
-<article><h3>Bring in your voice</h3><p>Enable the microphone to brighten an accent as you speak. Codex Voice uses a second colour during a confirmed call. Your microphone takes priority. Both switches work independently of music.</p></article>
+
 </div>
 </div>
 </section>

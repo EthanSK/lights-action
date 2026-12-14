@@ -14,14 +14,14 @@ nav a:hover,footer a:hover,summary:hover{color:var(--peach)}
 .brand img{width:31px}
 nav,footer{font-size:15px;font-weight:600}
 .stage{display:grid;grid-template-columns:40% 60%;align-items:center;padding:20px 0 0}
-.intro{z-index:1;align-self:center;padding-bottom:46px;pointer-events:none}
+.intro{z-index:1;align-self:center;padding-bottom:46px}
 .intro a{pointer-events:auto}
 .kicker{font:600 13px/1.3 ui-monospace,Menlo,monospace;text-transform:uppercase;letter-spacing:.145em;color:var(--lilac);margin:0 0 26px}
 h1,h2{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;font-weight:500;line-height:.94;letter-spacing:-.063em;margin:0}
-h1{font-size:clamp(71px,7.4vw,112px);white-space:nowrap}
+h1{font-size:min(4.88vw,69px);line-height:1.02;letter-spacing:-.052em}
 em{font-weight:500;color:var(--peach)}
 .lead,.summary{max-width:370px;font-size:clamp(18px,1.54vw,22px);line-height:1.55;letter-spacing:-.02em}
-.lead{margin:30px 0;color:var(--mist)}
+.lead{margin:26px 0;color:var(--mist)}
 .cta{width:fit-content;font-weight:700;gap:28px;padding:13px 22px;border-radius:100px;background:var(--peach);color:var(--aubergine)}
 .cta span{font-size:22px;line-height:1}
 .cta:hover{background:var(--cream)}
@@ -40,9 +40,9 @@ button{color:inherit;background:none;border:none;font-size:15px;font-weight:650;
 .transport{margin-top:16px;gap:14px;font-size:14px}
 #play{width:84px;border:1px solid #9b84b4;padding:7px}
 #play:hover{border-color:var(--peach);color:var(--peach)}
-#tempo{accent-color:var(--peach);width:100%;flex:1;min-width:40px;height:28px}
-#tempo:disabled{opacity:.35;cursor:auto}
-#bpm{font:14px ui-monospace,Menlo,monospace;width:64px;text-align:right;white-space:nowrap}
+#level{accent-color:var(--peach);width:100%;flex:1;min-width:40px;height:28px}
+#level:disabled{opacity:.35;cursor:auto}
+#value{font:14px ui-monospace,Menlo,monospace;width:64px;text-align:right;white-space:nowrap}
 #caption,.note{color:var(--mist);font-size:14px;text-align:center}
 #caption{margin:14px 0 0;min-height:2em}
 .note{padding:38px 0 48px;margin-block:0;color:#c5afcd}
@@ -64,13 +64,13 @@ details p{color:var(--mist)}
 footer{padding-block:30px;border-top:1px solid var(--line);color:var(--mist)}
 :focus-visible{outline:3px solid #7edfd8;outline-offset:4px}
 @media(max-width:1000px){
- .stage{grid-template-columns:42% 58%}h1{font-size:7.4vw}.lead{width:90%;font-size:18px}
+ .stage{grid-template-columns:42% 58%}h1{font-size:5.2vw}.lead{width:90%;font-size:18px}
  .intro{padding-bottom:15px}.controls{width:96%}
 }
 @media(max-width:770px){
  .wrap{width:min(89%,600px)}header{padding:19px 0}nav{gap:18px}
  .stage,.split{display:block}.stage{padding-top:32px}.intro{padding:0}
- h1{font-size:clamp(54px,13.7vw,90px)}.lead{width:auto;margin:22px 0;max-width:450px}
+ h1{font-size:min(11.9vw,80px)}.lead{width:auto;margin:22px 0;max-width:450px}
  .kicker{font-size:12px;margin-bottom:17px}.art{width:108%;margin:20px -4% 0}
  .controls{width:100%}.modes button{font-size:14px}.transport{gap:9px}#play{width:67px}
  #caption{min-height:3.1em}.note{padding:18px 0 35px;font-size:13px}
@@ -80,5 +80,5 @@ footer{padding-block:30px;border-top:1px solid var(--line);color:var(--mist)}
 @media(max-width:390px){
  .brand{font-size:20px;gap:7px}.brand img{width:25px}nav{font-size:14px;gap:13px}
  .modes button{font-size:12px}.modes{gap:2px}footer{align-items:flex-start;gap:14px;flex-wrap:wrap}
- h1{font-size:13vw}
+ h1{font-size:11.9vw}
 }
