@@ -35,6 +35,9 @@ em{font-weight:500;color:var(--peach)}
 button,input{font:inherit;cursor:pointer}
 button{color:inherit;background:none;border:none;font-size:15px;font-weight:650;padding:11px 4px;line-height:1.25;border-radius:40px}
 .modes button{flex:1}
+.examples[hidden]{display:none}
+.examples{margin-top:10px}
+.examples [aria-pressed=true],.examples [aria-pressed=true]:hover{background:var(--peach)}
 .modes button:hover{background:#3c2b50}
 .modes [aria-pressed=true],.modes [aria-pressed=true]:hover{color:var(--aubergine);background:var(--cream)}
 .transport{margin-top:16px;gap:14px;font-size:14px}

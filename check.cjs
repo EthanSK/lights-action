@@ -36,6 +36,16 @@ await page.locator('#level').press('End');
 await page.locator('[data-mode=music]').click();
 assert.equal(await page.locator('#middle').evaluate(el=>el.style.opacity),'1');
 assert.notEqual(await page.locator('#left').evaluate(el=>el.style.opacity),await page.locator('#right').evaluate(el=>el.style.opacity));
+for(const pattern of ['beat','pairs','drift','wave']){
+ const choice=page.locator('[data-pattern='+pattern+']');
+ await choice.hover();await choice.click();
+ assert.equal(await choice.getAttribute('aria-pressed'),'true');
+ assert.ok((await page.locator('#caption').innerText()).includes(await choice.getAttribute('title')));
+ const [a,b]=await Promise.all(['#left','#right'].map(sel=>page.locator(sel).evaluate(el=>el.style.opacity)));
+ assert.equal(a===b,pattern==='beat');
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
+}
+assert.deepEqual(await page.evaluate(async()=> (await axe.run()).violations.map(v=>v.id)),[]);
 await page.locator('#level').focus();await page.keyboard.press('ArrowRight');
 assert.equal(await page.locator('#value').textContent(),'117 BPM');
 for(const mode of ['mic','voice','music']){

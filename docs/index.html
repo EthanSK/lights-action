@@ -27,7 +27,7 @@
 <div class="intro">
 <p class="kicker">Philips Hue · macOS</p>
 <h1 id="title">Meet your lights.<br>Let the room<br>match your<br><em>mind’s theatre.</em></h1>
-<p class="lead">Think out loud and a lamp brightens with your voice. When Codex replies, it changes colour. Put on a song and the other lights follow the music.</p>
+<p class="lead">Think out loud and a lamp brightens with your voice. A second light answers when Codex speaks. Put on a song and the other lights follow the music.</p>
 <a href="#demo" class="cta">See how it reacts <span aria-hidden="true">↗</span></a>
 </div>
 <div class="deck" id="demo" tabindex="-1">
@@ -92,6 +92,12 @@
 <button type="button" aria-pressed="false" data-mode="voice">Codex replies</button>
 <button type="button" aria-pressed="false" data-mode="music">Music</button>
 </div>
+<div class="modes examples" role="group" aria-label="Sample music patterns" hidden>
+<button type="button" aria-pressed="true" data-pattern="wave" title="Pass a wave of colour between the lights.">Wave</button>
+<button type="button" aria-pressed="false" data-pattern="beat" title="Brighten the music lights together.">Beat</button>
+<button type="button" aria-pressed="false" data-pattern="pairs" title="Alternate between the left and right lights.">Pairs</button>
+<button type="button" aria-pressed="false" data-pattern="drift" title="Let the colours drift slowly.">Drift</button>
+</div>
 <div class="transport">
 <button id="play" type="button">Play</button>
 <label for="level">Voice</label><input id="level" type="range" min="0" max="100" value="78"><output for="level" id="value">78%</output>
@@ -106,8 +112,9 @@
 <div><p class="kicker">Inside the Mac app</p><h2>What should<br>the room<br>react to?</h2><p class="summary">Choose your microphone, Codex replies, music or any combination. Mic Light is a private Mac app. You can try the preview here, but there’s no public download yet.</p></div>
 <div class="steps">
 <article><h3>Choose the lights</h3><p>On an Apple silicon Mac with macOS 15 or later, open Mic Light from Applications or the Dock. Choose one room or all eligible rooms. The preview shows the colours sent to Hue. Close the window and the lights keep going. The waveform in the menu bar gives you the same switches.</p></article>
-<article><h3>Think out loud</h3><p>Allow microphone access to see the light rise and fall as you talk. Turn on reply lighting for a second colour when Codex speaks during a Voice call. If you talk over a reply, the light follows you.</p></article>
+<article><h3>Think out loud</h3><p>Allow microphone access to see the light rise and fall as you talk. Open Voice lights… to give your microphone and Codex their own lights in each room. During a Voice call, both can respond at once. If you share a light, your voice takes priority.</p></article>
 <article><h3>Add your music apps</h3><p>Under Music, choose Add app… to add players such as Music or rekordbox alongside Spotify. Allow system audio access. Mic Light follows the app playing on this Mac. One lamp per room stays with your microphone while the others follow the beat, bass, mids and treble. Pause the song and the music lights hold their colours and brightness. Turn off Music to bring back the original colours.</p></article>
+<article><h3>Find a pattern</h3><p>Match starts with a wave, then listens for changes in rhythm, energy and tone. A new section can bring a different pattern. Choose one of ten patterns to keep it, or try Shuffle for a fresh pick when playback starts after a pause. Use Beat, Energy and Colour to choose what the lights follow.</p></article>
 
 </div>
 </div>
@@ -115,7 +122,7 @@
 <section class="wrap split lower" id="sync">
 <div><p class="kicker">Timing and access</p><h2>Keep the<br>sound intact.</h2></div>
 <div>
-<details open><summary>How do the lights stay in time?</summary><p>Mic Light listens for repeated hits and predicts the next beat. When the rhythm is clear, a wave travels across the lights over four or eight beats. When it’s less clear, the lights move more slowly. Increase Beat lead if the lights arrive late. Reduce it if they arrive early. The initial 120 ms is an estimate. Your bridge, bulbs and speakers all affect timing. The app never delays playback.</p></details>
+<details open><summary>How do the lights stay in time?</summary><p>Mic Light listens for repeated hits and predicts the next beat. In Wave, when the rhythm is clear, the colour travels across the lights over four or eight beats. When it’s less clear, the lights move more slowly. Increase Light timing if the lights arrive late. Reduce it if they arrive early. The initial 120 ms is an estimate. Your bridge, bulbs and speakers all affect timing. The app never delays playback.</p></details>
 <details><summary>What does the private build need?</summary><p>A Hue Bridge and compatible colour lights, Node.js 22 or later and a configured local Hue adapter. The adapter and household settings stay private. Playback on another device, including Spotify Connect, stays out of the mix. A player needs to send audio through a Mac process that Mic Light can identify.</p></details>
 <details><summary>What can Mic Light hear?</summary><p>Mic Light only listens to the music apps you add. If you select a browser, other tabs may count too. Codex has its own switch. No recordings are saved. Microphone access is optional. Reply lighting also needs Accessibility access to confirm the call. Other Codex sounds can trigger it during a call.</p></details>
 <details><summary>Is H Chat required?</summary><p>No. Mic Light runs on its own. A compatible <a href="https://ethansk.github.io/hello-chat/">H Chat</a> build can control it while it’s running. Only one app can control the same lights at a time. Changing the lights by hand stops the effect.</p></details>
