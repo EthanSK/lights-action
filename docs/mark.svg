@@ -1,1 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><g stroke-width="5" stroke-linecap="round"><path stroke="#ffae75" d="M5 17v6M13 10v20"/><path stroke="#ff818c" d="M21 5v30"/><path stroke="#bc9dff" d="M29 12v16M37 18v4"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="3" y1="49" x2="125" y2="72">
+      <stop stop-color="#ffca79"/><stop offset=".24" stop-color="#ff8b73"/>
+      <stop offset=".48" stop-color="#ff51ad"/><stop offset=".73" stop-color="#be80ff"/>
+      <stop offset="1" stop-color="#57ecff"/>
+    </linearGradient>
+    <linearGradient id="dusk" gradientUnits="userSpaceOnUse" x1="9" y1="65" x2="115" y2="51">
+      <stop stop-color="#ff7872"/><stop offset=".35" stop-color="#de3aab"/>
+      <stop offset=".63" stop-color="#844bff"/><stop offset="1" stop-color="#5ec6ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#dusk)" d="M3 69C22 67 29 93 45 90C65 87 68 26 90 26C108 26 105 60 125 59C105 65 100 43 92 43C76 43 75 106 45 106C23 106 24 70 3 69Z"/>
+  <g stroke-linecap="round">
+    <path stroke="url(#heat)" stroke-width="3" d="M4 69C21 68 22 46 41 46C67 46 68 113 91 111C111 109 110 70 124 60"/>
+    <path stroke="url(#heat)" stroke-width="3" d="M6 68C24 55 21 15 44 14C69 13 73 69 92 71C106 72 115 57 124 59"/>
+    <path stroke="url(#dusk)" stroke-width="3.2" d="M4 69C20 67 30 83 44 81C63 78 67 16 91 18C110 20 109 58 124 59"/>
+    <path fill="url(#heat)" stroke="#200634" stroke-width="1.4" stroke-opacity=".32" d="M2 69C20 68 20 21 43 21C72 21 68 88 90 88C104 88 108 60 126 59C106 65 113 104 89 104C58 104 62 38 42 38C28 38 21 74 2 69Z"/>
+    <path stroke="#fff8df" stroke-opacity=".66" stroke-width="2.3" d="M8 68C24 62 25 25 43 25C69 25 68 92 90 92C105 92 108 64 122 61"/>
+  </g>
+</svg>
