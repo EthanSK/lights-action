@@ -9,7 +9,7 @@
 <meta property="og:url" content="https://ethansk.github.io/mic-light/">
 <meta property="og:title" content="Mic Light · Meet your lights.">
 <meta property="og:type" content="website">
-<meta property="og:description" content="Let the room match your mind’s theatre. Try a voice, a reply and a song in the silent preview.">
+<meta property="og:description" content="Let the room match your mind’s theatre. Try a voice, a reply and a song in an interactive room.">
 <meta property="og:image" content="https://ethansk.github.io/mic-light/card.png">
 <meta property="og:image:alt" content="Meet your lights. Let the room match your mind’s theatre. A lamp casts warm light over a sofa.">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -17,8 +17,10 @@
 <meta name="twitter:image" content="https://ethansk.github.io/mic-light/card.png">
 <meta name="theme-color" content="#211632">
 <link rel="icon" href="mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-<script src="demo.js" defer></script>
+<link rel="stylesheet" href="style.css?v=fcca27fbd2ba">
+<script src="show.js?v=f0689ebfbb3e" defer></script>
+<script src="loop.js?v=5f1645c1c63f" defer></script>
+<script src="demo.js?v=4f2bcec374fe" defer></script>
 </head>
 <body>
 <header class="wrap"><a class="brand" href="./"><img src="mark.svg" alt="" width="38" height="38">Mic Light</a><nav aria-label="Main"><a href="#setup">Setup</a><a href="#sync">Timing</a></nav></header>
@@ -34,7 +36,7 @@
 <div class="art">
 <svg viewBox="0 0 720 540" role="img" aria-labelledby="artTitle artDesc">
 <title id="artTitle">A room at dusk</title>
-<desc id="artDesc">A cutaway view of a sofa, a keyboard, a record player and a pair of speakers. The three lamps illustrate the selected source.</desc>
+<desc id="artDesc">A cutaway view of a sofa, a keyboard, a record player and a pair of speakers. Five lamps illustrate voice, replies and music.</desc>
 <defs>
  <linearGradient id="wall" x2="0" y2="1"><stop stop-color="#34224f"/><stop offset="1" stop-color="#543066"/></linearGradient>
  <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#343073"/><stop offset=".58" stop-color="#b56196"/><stop offset="1" stop-color="#ffa26a"/></linearGradient>
@@ -81,6 +83,9 @@
 <g transform="translate(101 361)"><path d="M0 0L-2-69M0-18L22-63" stroke="#48947d" stroke-width="4"/><use href="#leaf" x="-2" y="-33"/><use href="#leaf" transform="translate(8 -30) scale(-.8 .8)"/><use href="#leaf" transform="translate(-1 -12) rotate(-30)"/><use href="#leaf" transform="translate(0 -5) scale(-.7 .7) rotate(-30)"/><path fill="#f09465" d="M-22-3h44L15 44h-30Z"/><path stroke="#813455" stroke-width="4" d="M-21 6h42"/></g>
 <path stroke="#23152f" stroke-width="4" d="M175 105v46M362 39v38M559 105v57"/>
 <g fill="#ffb186"><path d="M137 166q38-59 76 0zM320 89q42-57 84 0zM524 176q35-57 70 0z"/></g>
+<g fill="#fbb59c" stroke="#412338" stroke-width="4"><rect x="67" y="246" width="20" height="65" rx="10"/><rect x="636" y="246" width="20" height="65" rx="10"/></g>
+<g class="pool" id="west"><ellipse cx="77" cy="278" rx="121" ry="177" fill="url(#blue)"/><rect x="69" y="248" width="16" height="61" rx="8" fill="#edffff"/></g>
+<g class="pool" id="east"><ellipse cx="646" cy="278" rx="121" ry="177" fill="url(#rose)"/><rect x="638" y="248" width="16" height="61" rx="8" fill="#fff1d8"/></g>
 <g class="pool" id="left"><ellipse cx="175" cy="219" rx="162" ry="169" fill="url(#peach)"/><ellipse cx="175" cy="166" rx="36" ry="6" fill="#fff5c9"/></g>
 <g class="pool" id="middle"><ellipse cx="362" cy="140" rx="175" ry="154" fill="url(#peach)"/><path d="M322 90L174 416Q362 471 550 416L402 90Z" fill="url(#peach)" opacity=".4"/><ellipse cx="362" cy="89" rx="41" ry="6" fill="#fff4d5"/></g>
 <g class="pool" id="right"><ellipse cx="559" cy="221" rx="148" ry="162" fill="url(#blue)"/><ellipse cx="559" cy="176" rx="34" ry="6" fill="#e7ffff"/></g>
@@ -92,40 +97,47 @@
 <button type="button" aria-pressed="false" data-mode="voice">Codex replies</button>
 <button type="button" aria-pressed="false" data-mode="music">Music</button>
 </div>
-<div class="modes examples" role="group" aria-label="Sample music patterns" hidden>
-<button type="button" aria-pressed="true" data-pattern="wave" title="Pass a wave of colour between the lights.">Wave</button>
-<button type="button" aria-pressed="false" data-pattern="beat" title="Brighten the music lights together.">Beat</button>
-<button type="button" aria-pressed="false" data-pattern="pairs" title="Alternate between the left and right lights.">Pairs</button>
-<button type="button" aria-pressed="false" data-pattern="drift" title="Let the colours drift slowly.">Drift</button>
+<div id="music-controls" hidden>
+<div class="choices">
+<label for="pattern">Pattern</label><select id="pattern"></select>
+<button type="button" id="reshuffle" hidden aria-label="Pick another pattern" title="Pick another pattern">↻</button>
+<button id="sound" type="button" aria-pressed="false">Sound off</button>
+</div>
+<div class="arrangement" role="group" aria-label="Jump to part of the loop">
+<button type="button" data-part="opening">Intro</button><button type="button" data-part="build">Build-up</button><button type="button" data-part="drop">Drop</button><button type="button" data-part="reprise">Return</button>
+</div>
+<div class="progress"><span></span></div>
 </div>
 <div class="transport">
 <button id="play" type="button">Play</button>
 <label for="level">Voice</label><input id="level" type="range" min="0" max="100" value="78"><output for="level" id="value">78%</output>
 </div>
+<p id="now" hidden></p>
 <p id="caption" aria-live="polite">Move the slider to see how a whisper turns into a shout.</p>
 </div>
 </div>
 </section>
-<p class="wrap note">Silent simulation · No connection to your lights, microphone or music apps.</p>
+<p class="wrap note">The demo uses an original loop. It starts silent and never connects to your lights, microphone or music apps.</p>
 <section id="setup" class="paper">
 <div class="wrap split">
-<div><p class="kicker">Inside the Mac app</p><h2>What should<br>the room<br>react to?</h2><p class="summary">Choose your microphone, Codex replies, music or any combination. Mic Light is a private Mac app. You can try the preview here, but there’s no public download yet.</p></div>
+<div><p class="kicker">Inside the Mac app</p><h2>What should<br>the room<br>react to?</h2><p class="summary">Choose your microphone, Codex replies, music or any combination. The Mac app is private. You can try the lights here without installing anything.</p><a class="tour" href="https://ethansk.github.io/ethan-setup/#hue">See the lights above my desk ↗</a></div>
 <div class="steps">
 <article><h3>Choose the lights</h3><p>Open Mic Light from Applications or the Dock on an Apple silicon Mac with macOS 15 or later. Choose one room or all eligible rooms. The menu bar icon gives you the same switches. Closing the window leaves the lights running. When you quit and reopen the app, it remembers your switches.</p></article>
-<article><h3>Think out loud</h3><p>Allow microphone access. A lamp set to 40% keeps its colour and moves between 30% and 50% as you speak. Lights that are off stay off. With fewer than four available lights, you and Codex share one. Replies can borrow another colour from the room. With four or more, each voice gets its own light. Open Room settings… to choose yours.</p></article>
+<article><h3>Think out loud</h3><p>One light brightens as you speak. A second one answers when Codex speaks. Assign a light to each voice in Lights and groups, or share one and give replies a different colour. Lights you’ve switched off stay off.</p></article>
 <article><h3>Add your music apps</h3><p>Choose Add app… to add Music or rekordbox alongside Spotify. Allow system audio access. Music follows the app playing on this Mac and uses the lights left over in each room. Voice lights stay separate from music, even between calls. Pause the song to hold the colours. Turn Music off to restore them.</p></article>
-<article><h3>Find a pattern</h3><p>Match starts with a wave, then listens for changes in rhythm, energy and tone. A new section can bring a different pattern. Choose one of ten patterns to keep it, or try Shuffle for a fresh pick when playback starts after a pause. Use Beat, Energy and Colour to choose what the lights follow.</p></article>
+<article><h3>Let Smart follow the song</h3><p>Smart listens to the bass, mids and high notes, the pace and the energy. A quiet verse can bring a slow wash of colour. When that verse returns, its pattern can come back too. Shuffle picks a pattern per song, or you can stick with a favourite.</p></article>
+<article><h3>See a drop coming</h3><p>Give Spotify a little extra time. The lights can draw together slowly, speed up as the music builds and burst out from the centre when the bass comes back.</p><a href="#demo" id="try-build">Try the build-up ↗</a></article>
 
 </div>
 </div>
 </section>
 <section class="wrap split lower" id="sync">
-<div><p class="kicker">Timing and access</p><h2>Keep the<br>sound intact.</h2></div>
+<div><p class="kicker">Timing and access</p><h2>Give the lights<br>a head start.</h2></div>
 <div>
-<details open><summary>How do the lights stay in time?</summary><p>Mic Light listens for repeated hits. When it can follow the rhythm, it times each fade to finish on a beat, half beat or quarter beat. When the beat gets harder to hear, the colours drift. Increase Light timing if the lights arrive late. Reduce it if they arrive early. The starting value of 120 ms is an estimate. Your bridge, bulbs and speakers all affect timing. Playback stays unchanged.</p></details>
+<details open><summary>How do the lights stay in time?</summary><p>Light lag compensates for how long a cue takes to show up. Extra time lets Smart hear what’s coming. With Delay Spotify audio on, 120 ms of light lag and 1,500 ms extra make Spotify wait 1.62 seconds. Mic Light hears the audio straight away. It can plan three beats ahead at 120 BPM.</p><p>With delay off, the app follows the rhythm live. Codex has a separate delay switch, so replies can stay immediate. The microphone is always live when enabled.</p></details>
 <details><summary>What does the private build need?</summary><p>A Hue Bridge and compatible colour lights, Node.js 22 or later and a configured local Hue adapter. The adapter and household settings stay private. Playback on another device, including Spotify Connect, stays out of the mix. A player needs to send audio through a Mac process that Mic Light can identify.</p></details>
-<details><summary>What can Mic Light hear?</summary><p>Mic Light only listens to the music apps you add. If you select a browser, other tabs may count too. Codex has its own switch. No recordings are saved. Microphone access is optional. Reply lighting also needs Accessibility access to confirm the call. Other Codex sounds can trigger it during a call.</p></details>
-<details><summary>Is H Chat required?</summary><p>No. Mic Light runs on its own. A compatible <a href="https://ethansk.github.io/hello-chat/">H Chat</a> build can control it while it’s running. Only one app can control the same lights at a time. Changing the lights by hand stops the effect.</p></details>
+<details><summary>What can Mic Light hear?</summary><p>The Mac app uses your chosen microphone and selected apps. Other tabs can count if you add a browser. Codex has its own switch. No recordings are saved.</p><p>Spotify can announce song changes locally. An optional ReccoBeats lookup sends the track ID for clues about tempo, energy and danceability. The service sees the song ID and your IP address. The audio stays on your Mac.</p></details>
+<details><summary>Is H Chat required?</summary><p>No. Mic Light runs on its own. A compatible <a href="https://ethansk.github.io/hello-chat/">H Chat</a> build can control it while it’s running. Only one app can control the same lights at a time. You can pause the effects and keep your choices for next time.</p></details>
 </div>
 </section>
 </main>

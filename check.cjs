@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');
 const assert=require('node:assert/strict');
 (async()=>{
-const browser=await chromium.launch({channel:'chrome',headless:true});
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--mute-audio']});
 try{
 const page=await browser.newPage({reducedMotion:'reduce',viewport:{width:1360,height:930}});
 const errors=[];page.on('pageerror',e=>errors.push(String(e)));
@@ -33,42 +33,69 @@ await page.locator('#level').press('Home');
 assert.equal(await page.locator('#value').textContent(),'0%');
 assert.match(await page.locator('#middle').getAttribute('style'),/0.12/);
 await page.locator('#level').press('End');
+await page.locator('[data-mode=voice]').click();
+assert.ok(await page.locator('#right').evaluate(el=>+el.style.opacity>.5));
 await page.locator('[data-mode=music]').click();
-assert.equal(await page.locator('#middle').evaluate(el=>el.style.opacity),'1');
-assert.notEqual(await page.locator('#left').evaluate(el=>el.style.opacity),await page.locator('#right').evaluate(el=>el.style.opacity));
-for(const pattern of ['beat','pairs','drift','wave']){
- const choice=page.locator('[data-pattern='+pattern+']');
- await choice.hover();await choice.click();
- assert.equal(await choice.getAttribute('aria-pressed'),'true');
- assert.ok((await page.locator('#caption').innerText()).includes(await choice.getAttribute('title')));
- const [a,b]=await Promise.all(['#left','#right'].map(sel=>page.locator(sel).evaluate(el=>el.style.opacity)));
- assert.equal(a===b,pattern==='beat');
+const picker=page.locator('#pattern');
+assert.equal(await picker.inputValue(),'match');
+assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false');
+assert.equal(await page.locator('.pool').count(),5);
+const sample=()=>page.locator('.pool').evaluateAll(ls=>ls.map(l=>l.getAttribute('style')));
+const ids=await picker.locator('option').evaluateAll(os=>os.map(o=>o.value));
+assert.equal(ids.length,12);
+const frames=new Set();
+for(const id of ids){
+ await picker.selectOption(id);
+ assert.equal(await picker.inputValue(),id);
+ assert.ok((await page.locator('#caption').innerText()).length>12);
+ const a=await sample();
+ if(id==='shuffle'){
+   await page.locator('#reshuffle').click();
+   assert.notDeepEqual(await sample(),a);
+ }else frames.add(JSON.stringify(a));
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 }
-assert.deepEqual(await page.evaluate(async()=> (await axe.run()).violations.map(v=>v.id)),[]);
-await page.locator('#level').focus();await page.keyboard.press('ArrowRight');
-assert.equal(await page.locator('#value').textContent(),'117 BPM');
-for(const mode of ['mic','voice','music']){
- const button=page.locator('[data-mode='+mode+']');await button.click();assert.equal(await button.getAttribute('aria-pressed'),'true');
- assert.equal(await page.locator('#level').isDisabled(),false);
- assert.equal(await page.locator('#middle ellipse').first().getAttribute('fill'),'url(#'+({mic:'peach',voice:'blue',music:'peach'})[mode]+')');
+assert.equal(frames.size,11);
+await picker.selectOption('match');
+for(const [part,beat] of [['build',17],['drop',25],['reprise',49],['opening',1]]){
+ await page.locator('[data-part='+part+']').click();
+ assert.ok((await page.locator('#now').innerText()).includes('Beat '+beat+' of 64'));
 }
+assert.deepEqual(await page.evaluate(async()=> (await axe.run()).violations.map(v=>v.id)),[]);
+await page.locator('#level').press('ArrowRight');
+assert.equal(await page.locator('#value').textContent(),'121 BPM');
 await page.getByRole('button',{name:'Play preview'}).click();
-const sample=()=>page.locator('.pool').evaluateAll(ls=>ls.map(l=>l.style.opacity));
 const first=await sample();
-await page.waitForFunction(prev=>Array.from(document.querySelectorAll('.pool')).every((l,i)=>l.style.opacity!==prev[i]),first,{timeout:3000});
+await page.waitForFunction(prev=>Array.from(document.querySelectorAll('.pool')).some((l,i)=>l.getAttribute('style')!==prev[i]),first,{timeout:3000});
 await page.getByRole('button',{name:'Pause preview'}).click();
-const held=await page.locator('.pool').evaluateAll(ls=>ls.map(l=>l.getAttribute('style')));
+const held=await sample();
 await page.waitForTimeout(340);
-assert.deepEqual(await page.locator('.pool').evaluateAll(ls=>ls.map(l=>l.getAttribute('style'))),held);
+assert.deepEqual(await sample(),held);
+await page.locator('#sound').click(); // Test in muted headless Chromium only.
+await page.waitForSelector('#sound[aria-pressed=true]',{timeout:3500});
+assert.equal(await page.locator('#play').textContent(),'Pause');
+await page.locator('[data-mode=mic]').click();
+assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false');
+await page.locator('#try-build').click();
+assert.match(await page.locator('#now').textContent(),/Smart/);
+await page.locator('#play').click();
+assert.match(await page.locator('.tour').getAttribute('href'),/ethan-setup\/#hue$/);
 assert.match(await page.locator('#setup').textContent(),/rekordbox/);
 await page.locator('nav a[href="#sync"]').click();
 for(const s of await page.locator('summary').all()){await s.focus();await page.keyboard.press('Enter')}
 assert.equal(await page.locator('details[open]').count(),3);
+await page.goto(new URL('?embed=1',base).href);
+assert.equal(await page.locator('header').isVisible(),false);
+assert.equal(await page.locator('#pattern').inputValue(),'match');
+for(const width of [265,320,390,600,768,980]){
+ await page.setViewportSize({width,height:700});
+ const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+ assert.ok(overflow<=0,'Embedded overflow at '+width+': '+overflow);
+}
 assert.deepEqual(errors,[]);
 if(!process.argv[2]){
  await page.setViewportSize({width:1200,height:630});await page.goto(base);
- await page.addStyleTag({content:'header{padding:35px 0}.stage{padding:0;grid-template-columns:44% 56%}.intro{padding:0}.lead{display:none}.kicker{margin-bottom:27px}.controls,.note,.paper,.lower,footer,nav,.cta{display:none}h1{font-size:68px}.art{margin-right:-55px}.art svg{width:100%}'});
+ await page.addStyleTag({content:'header{padding:35px 0}.stage{padding:0;grid-template-columns:44% 56%}body:not(.embedded) header{padding:35px 0}body:not(.embedded) .intro{padding:0}.intro h1{font-size:68px}.intro{padding:0}.lead{display:none}.kicker{margin-bottom:27px}.controls,.note,.paper,.lower,footer,nav,.cta{display:none}h1{font-size:68px}.art{margin-right:-55px}.art svg{width:100%;max-height:none!important}'});
  await page.screenshot({path:'docs/card.png'});
 }
 assert.deepEqual(violations,[]);
