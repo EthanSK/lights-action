@@ -187,7 +187,9 @@ export function createStudio(canvas,art){
   pool(decor,-3.62,.17,1.35,1.9,1.6);
 
   // Ethan's "me talking" is a stylised headset wearer. The head and boom move together. — GPT-6.3 Astra
-  const skin='#e98e61',cheek='#dc6a4d',hair='#32182a',curls='#442133',shirt='#28243e';
+  const skin='#e98e61',cheek='#dc6a4d',beard='#32182a',shirt='#28243e';
+  // Black hair with just enough variation to read the curls under either lamp.
+  const hair='#08090c',curls='#131419';
   const seat=group(decor,-1.55,0,-.19);
   box(seat,ink,0,2,-.37,1.78,2,.48,.24);
   box(seat,'#564877',0,2,-.27,1.64,1.91,.43,.21);
@@ -203,7 +205,7 @@ export function createStudio(canvas,art){
   }
   const torso=group(decor,-1.55,1.65,.05);
   oval(torso,shirt,0,.14,0,.86,.79,.52);
-  cylinder(torso,hair,0,.767,0,.406,.16);
+  cylinder(torso,'#32182a',0,.767,0,.406,.16);
   cylinder(torso,skin,0,.87,0,.299,.44);
   for(let side of [-1,1]){
     const arm=group(torso,side*.72,.4,.08);arm.rotation.z=side*.23;
@@ -218,7 +220,7 @@ export function createStudio(canvas,art){
   }
   const head=group(room,-1.55,3.15,.12),face=group(head);
   oval(face,skin,0,0,0,.736,.81,.69);
-  oval(face,hair,0,-.32,.055,.68,.527,.66);
+  oval(face,beard,0,-.32,.055,.68,.527,.66);
   oval(face,skin,0,-.044,.162,.69,.576,.582);
   oval(face,skin,0,-.127,.731,.112,.102,.11);
   oval(face,hair,0,.394,-.115,.786,.561,.793);
@@ -240,10 +242,10 @@ export function createStudio(canvas,art){
     const brow=group(head,sign*.29,.261,.653);
     brow.rotation.y=sign*.45;
     brows.push(brow);
-    line(brow,hair,[[-.139,-.012,0],[0,.026,.015],[.139,-.009,0]],.033);
+    line(brow,beard,[[-.139,-.012,0],[0,.026,.015],[.139,-.009,0]],.033);
     const blusher=oval(face,cheek,sign*.441,-.162,.582,.108,.042,.021);
     blusher.rotation.y=sign*.63;
-    line(face,hair,[[.012*sign,-.235,.723],[.133*sign,-.242,.709],[.24*sign,-.285,.679]],.039);
+    line(face,beard,[[.012*sign,-.235,.723],[.133*sign,-.242,.709],[.24*sign,-.285,.679]],.039);
     const can=group(face,sign*.77,.026,-.065);can.rotation.y=sign*PI/2;
     disc(can,ink,0,0,0,.338,.214);
     disc(can,'#5f5372',0,0,.111,.272,.087);
