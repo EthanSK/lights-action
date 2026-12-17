@@ -1,0 +1,16 @@
+{
+  "name": "mic-light-site",
+  "private": true,
+  "scripts": {
+    "build": "node render.mjs",
+    "test": "node render.mjs --check && node --test quality.test.mjs && node check.cjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.63.0"
+  }
+}
