@@ -4,15 +4,17 @@ const lamps = ['west','left','middle','right','east'].map(byId);
 const level=byId('level'), play=byId('play'), motion=matchMedia('(prefers-reduced-motion: reduce)');
 const picker=byId('pattern'), sound=byId('sound'), progress=document.querySelector('.progress span');
 const parts={opening:0,build:show.build,drop:show.drop,reprise:show.reprise};
+const strength=musicIntensity(paint);
 const cues={
-  conversation:{name:'Position',value:0,caption:byId('caption').textContent},
-  mic:{name:'Voice',value:78,caption:'Move the slider to see how a whisper turns into a shout.'},
-  voice:{name:'Reply',value:70,caption:'Change the reply level to see the blue lamp follow Codex.'},
-  music:{name:'Tempo',value:show.tempo}
+  conversation:{name:'Position',value:0,caption:byId('caption').textContent,help:'Jump to any part of the conversation. Double-click to go back to the start.'},
+  mic:{name:'Voice',value:78,caption:'Move the slider to see how a whisper turns into a shout.',help:'Change how loudly you speak. Double-click to reset.'},
+  voice:{name:'Reply',value:70,caption:'Change the reply level to see the blue lamp follow Codex.',help:'Change how loudly Codex replies. Double-click to reset.'},
+  music:{name:'Tempo',value:show.tempo,help:'Change the tempo of the demo track. Double-click to reset.'}
 };
+const defaults=Object.fromEntries(Object.entries(cues).map(([name,cue])=>[name,cue.value]));
 const patterns = new Map(show.samples.map(sample=>{
   picker.add(new Option((sample.id==='match'?'✦ ':'')+sample.title, sample.id));
-  return [sample.id,{...sample,frames:sample.data&&atob(sample.data)}];
+  return [sample.id,{...sample,frames:sample.data?.map(s=>atob(s))}];
 }));
 const fixed=show.samples.filter(s=>s.data&&s.id!=='match');
 const embedded=new URLSearchParams(location.search).has('embed');
@@ -86,7 +88,7 @@ function paint(){
   }
   const cursor=beat*show.rate, index=Math.floor(cursor), blend=cursor-index;
   const {frames,sections}=selected;
-  const read=(frame,i)=>frames.charCodeAt((frame*show.count*2+i)%frames.length);
+  const read=(frame,i)=>strength(frames,frame,i);
   lamps.forEach((lamp,i)=>{
     const amount=read(index,i*2)*(1-blend)+read(index+1,i*2)*blend;
     const a=read(index,i*2+1), b=read(index+1,i*2+1);
@@ -134,6 +136,7 @@ function syncSound(){
     source.start(start,beat*60/show.tempo);
   }
   sound.textContent=audible?'Sound on':'Sound off';
+  sound.title=audible?'Mute the demo track':'Play the demo track';
   sound.setAttribute('aria-pressed',String(audible));
 }
 function run(next){
@@ -141,7 +144,8 @@ function run(next){
   last=0;
   cancelAnimationFrame(animation);
   play.textContent=playing?'Pause':'Play';
-  play.setAttribute('aria-label',play.textContent+' preview');
+  play.title=play.textContent+' preview';
+  play.setAttribute('aria-label',play.title);
   syncSound();
   animation=playing?requestAnimationFrame(tick):0;
 }
@@ -162,6 +166,7 @@ function select(next){
   if(mode==='music')choose();
   else {audible=false;byId('caption').textContent=cue.caption}
   level.labels[0].textContent=cue.name;
+  level.title=cue.help;
   level.step=mode==='conversation' ? .01 : 1;
   level.max=mode==='conversation'?duration-.01:mode==='music'?170:100;
   level.min=mode==='music'?72:0;
@@ -198,6 +203,10 @@ play.onclick=()=>run(!playing);
 level.oninput=()=>{
   if(mode==='conversation'){speech=Number(level.value);paint();return}
   cues[mode].value=Number(level.value);display();if(source)syncSound();
+};
+level.ondblclick=()=>{
+  level.value=defaults[mode];
+  level.dispatchEvent(new Event('input'));
 };
 motion.onchange=()=>{if(motion.matches)run(false)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)run(false)});

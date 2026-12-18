@@ -92,6 +92,9 @@ footer{padding-block:30px;border-top:1px solid var(--line);color:var(--mist)}
 .arrangement button[aria-current],.arrangement button:hover,#now{color:var(--peach)}
 .progress{height:3px;background:#493956;border-radius:4px;overflow:hidden}
 .progress span{height:100%;display:block;background:linear-gradient(90deg,#69e1ed,#b097ff,#fead71)}
+.intensity{display:grid;grid-template-columns:auto 1fr 4ch;align-items:center;gap:10px;margin-top:10px;font-size:14px}
+.intensity input{grid-column:2;grid-row:1;height:28px;width:100%;min-width:0;accent-color:var(--peach);margin:0}
+.intensity output{grid-column:3;justify-self:end;color:var(--peach);font-variant-numeric:tabular-nums}
 #now{text-align:center;font:13px ui-monospace,Menlo,monospace;margin:13px 0 0}
 #now:not([hidden])+#caption{margin-top:6px;min-height:3.1em}
 .embedded :is(header,footer,.intro,.note,.paper,.lower){display:none}

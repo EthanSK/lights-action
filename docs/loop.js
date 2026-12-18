@@ -1,3 +1,41 @@
+// Music Intensity belongs to the same loop on both pages. Scrubbing it
+// changes only the lights, without touching the playback clock. — GPT-6.3 Astra
+function musicIntensity(paint) {
+  const group = document.querySelector('.intensity');
+  const slider = document.createElement('input');
+  const label = document.createElement('label');
+  const value = document.createElement('output');
+  label.htmlFor = slider.id = 'intensity';
+  value.htmlFor.add(slider.id);
+  label.textContent = 'Intensity';
+  slider.type = 'range';
+  slider.min = show.intensities[0];
+  slider.max = show.intensities.at(-1);
+  slider.value = slider.defaultValue = 50;
+  slider.title = 'Lower for gentler colours and brightness. Raise for stronger contrast. Double-click to reset.';
+  group.append(label, value, slider);
+  let lo,hi,t;
+  function refresh() {
+    value.value = slider.value + '%';
+    slider.setAttribute('aria-valuetext', slider.value + ' percent');
+    const n = slider.valueAsNumber;
+    hi = show.intensities.findIndex(percent => percent >= n);
+    lo = Math.max(0, hi - 1);
+    t = hi ? (n - show.intensities[lo]) / (show.intensities[hi] - show.intensities[lo]) : 0;
+  }
+  refresh();
+  slider.oninput = () => { refresh(); paint(); };
+  slider.ondblclick = () => { slider.value = slider.defaultValue; slider.oninput(); };
+  // Interpolate between the two exported performances. Each pair of bytes
+  // contains brightness, then a hue wrapped around the colour wheel.
+  return (series, frame, channel) => {
+    const index = (frame * show.count * 2 + channel) % series[0].length;
+    const a = series[lo].charCodeAt(index);
+    const delta = series[hi].charCodeAt(index) - a;
+    return (a + (channel % 2 ? (delta + 384) % 256 - 128 : delta) * t + 256) % 256;
+  };
+}
+
 // Original 16-bar loop. Render only on request and use one playback clock for sound and light.
 // No microphone, files, music services or network calls. — GPT-6.3 Astra
 function createLoop(context) {

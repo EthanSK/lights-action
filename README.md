@@ -1,17 +1,21 @@
-# Mic Light website
+# Light Cue
 
-[Try Mic Light](https://ethansk.github.io/mic-light/). Meet your lights. Let the room match your mind’s theatre.
+[Try the music demo](https://ethansk.github.io/mic-light/) · [Try the voice demo](https://ethansk.github.io/mic-light/studio.html) · [Report a problem](https://github.com/EthanSK/mic-light/issues)
 
-Watch a short conversation in a Three.js studio. The amber lamp follows the person wearing a headset. The blue lamp responds when Codex replies. Pause and drag the position slider to see either side, or try each voice and music separately. Jump to the build-up, change the tempo or compare Smart with the fixed patterns. The original loop starts silent. Sound is optional. [See the two bulbs above my desk](https://ethansk.github.io/ethan-setup/#hue).
+Light Cue is an independent Mac app for Philips Hue. Play music on the Mac and let the lights follow it. Use Smart to follow changes within a song, Shuffle to pick a pattern for each song, or choose a pattern yourself. Add Microphone and AI voice lights for you and Codex. Avoid the demos and lighting effects if you’re sensitive to flashing lights.
 
-This repository publishes the website only. The Mac app is a private build for Apple silicon, macOS 15 or later, Node.js 22 or later, a configured local Hue adapter and a Hue Bridge with compatible colour lamps. H Chat is optional. There is no public installer or app source here.
+The app requires an Apple silicon Mac with macOS 15 or later. For Philips Hue, use a Hue Bridge and compatible colour lights. See [setup and availability](https://ethansk.github.io/mic-light/#setup) and [other lighting systems](https://ethansk.github.io/mic-light/#questions).
 
-Serve `docs` over HTTP to preview the site. The captioned conversation is scripted and silent. Its text and lighting also work with the inline SVG if 3D is unavailable. Reduced motion starts the preview paused. The 3D scene remembers a render resolution on this device and adjusts it as performance changes. The preview never reads your microphone, music library or Hue Bridge. The setup site embeds the same page with `?embed=1`.
+## How the demos work
 
-The checked-in performance (`docs/show.js`) comes from synthetic band levels and the Mac app’s own pattern catalogue, Smart decisions and build-up effects. The demo plays those light cues at the tempo you choose. It doesn’t analyse a visitor’s music. The dial and browser colours are illustrations.
+The listening room uses five illustrated fixtures, a silent preview and an optional original synth loop. Scrub the waveform, choose a pattern or compare fades with beat cuts. Intensity adjusts the colours and brightness without changing the sound. The voice studio shows a scripted conversation, individual voices and a second view of the music. The older `?embed=1` link still opens the compact studio.
 
-Run `npm ci` and `npm run build` to bundle `studio.mjs` and `quality.mjs` with Three.js, update its licence and refresh asset fingerprints. `node render.mjs --check` verifies the generated files. When the private app is available alongside this website, `node render.mjs` also regenerates the cues and pattern descriptions, and the check verifies them against the engine. The public website runs with the supplied performance alone.
+Both demos start muted and respect reduced motion. Neither uses a visitor's microphone, music library or lights. The voice studio uses Three.js when available, falls back to SVG and remembers a render resolution on the device.
 
-The original website is source-available under [Ethan Source-Available No-Sale Terms v1.1](LICENSE). See [scope and exclusions](LICENSING.md).
+## Website development
 
-With Chrome installed, run `python3 -m http.server 49184 --bind 127.0.0.1 -d docs` and `npm test` from the repository root in separate terminals. The tests check the conversation, rendering, music patterns, keyboard controls, small screens, fallback and accessibility. They also regenerate the social card. Run `node check.cjs https://ethansk.github.io/mic-light/` to check the live page without generating anything.
+Run `npm ci`, then `npm run build`. The build bundles the studio, refreshes licences, social metadata and asset references, and retains the checked-in performance in a standalone checkout. When the app’s resources are available alongside the site, it reads the bundle name and regenerates the performance using synthetic band levels, the app’s patterns, Smart transitions and build-up logic. The app also generates the whole-beat cuts. Both demos interpolate between the app’s samples at ten-point Intensity intervals. Colours and lamp response times are illustrative. The application source is outside this repository.
+
+Serve `docs` with `python3 -m http.server 49184 --bind 127.0.0.1 -d docs`. With Chrome installed, run `npm test` in another terminal. Tests check responsive layouts, accessibility, controls, reduced motion, embeds and fallbacks. They also render both social cards. Run `node check.cjs https://ethansk.github.io/mic-light/` for a read-only check of the deployed site.
+
+[Website licence](LICENSE) · [Scope and exclusions](LICENSING.md). The app has separate terms. The developer is responsible for the app and support. Philips and Signify do not sponsor or endorse it.
