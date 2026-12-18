@@ -1,5 +1,5 @@
 {
-  "name": "light-cue-site",
+  "name": "lights-action-site",
   "private": true,
   "scripts": {
     "build": "node render.mjs",

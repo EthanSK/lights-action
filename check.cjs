@@ -61,11 +61,20 @@ assert.deepEqual(await page.evaluate(()=>Array.from(document.querySelectorAll('[
 await page.addScriptTag({path:require.resolve('axe-core/axe.min.js')});
 const violations=await page.evaluate(async()=> (await axe.run()).violations.map(v=>[v.id,v.nodes.map(n=>n.target)]));
 console.log('accessibility',JSON.stringify(violations));
-for(const width of [1360,1024,820,768,390,320]){
+for(const width of [1360,1024,820,768,446,391,390,360,320]){
  await page.setViewportSize({width,height:width>800?920:880});
  const result=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,
   title:document.querySelector('h1').getBoundingClientRect().right,
   controls:document.querySelector('.controls').getBoundingClientRect().top}));
+ if(width<=390&&process.env.STUDIO_REVIEW){
+   await page.evaluate(()=>window.scrollTo(0,0));
+   await snap('studio-'+width);
+ }
+ const brandLayout=await page.locator('.brand').evaluate(el=>({
+   height:el.offsetHeight,
+   space:document.querySelector('nav').getBoundingClientRect().left-el.getBoundingClientRect().right
+ }));
+ assert.ok(brandLayout.height<=40&&brandLayout.space>=6,'Brand at '+width+'px: '+JSON.stringify(brandLayout));
  if(width===390){await page.locator('#demo').scrollIntoViewIfNeeded();await snap('phone')}
  console.log(width,result);assert.ok(result.overflow<=0);
  const audit=await page.evaluate(async()=> (await axe.run()).violations.map(v=>v.id));
