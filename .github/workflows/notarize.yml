@@ -1,0 +1,100 @@
+name: Check Mac download with Apple
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Numeric ID of the unpublished release with the signed ZIP
+        required: true
+        type: string
+      sha256:
+        description: SHA-256 of the exact signed ZIP
+        required: true
+        type: string
+      submission:
+        description: Existing Apple submission ID to resume, if any
+        required: false
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: apple-notary
+  cancel-in-progress: false
+jobs:
+  notarize:
+    if: github.ref == 'refs/heads/main' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner
+    runs-on: macos-15
+    timeout-minutes: 25
+    env:
+      RELEASE: ${{ inputs.release }}
+      EXPECTED: ${{ inputs.sha256 }}
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      # Use a reviewed, pre-signed archive. Never run code from the download. — GPT-6.3 Astra
+      - name: Check the draft, digest and Developer ID
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          [[ "$RELEASE" =~ ^[1-9][0-9]*$ && "$EXPECTED" =~ ^[a-f0-9]{64}$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE" > draft.json
+          jq -e '.draft and (.assets | length == 1) and .assets[0].state == "uploaded"' draft.json >/dev/null
+          asset=$(jq -er '.assets[0].id' draft.json)
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/$asset" -H 'Accept: application/octet-stream' > signed.zip
+          echo "$EXPECTED  signed.zip" | shasum -a 256 -c -
+          ditto -x -k signed.zip unpacked
+          app='unpacked/Lights Action.app'
+          [[ "$APPLE_TEAM_ID" =~ ^[A-Z0-9]{10}$ ]]
+          codesign --verify --deep --strict "$app"
+          codesign --verify -R="anchor apple generic and certificate leaf[subject.OU] = \"$APPLE_TEAM_ID\" and certificate leaf[field.1.2.840.113635.100.6.1.13] exists" "$app"
+          version=$(plutil -extract CFBundleShortVersionString raw -o - "$app/Contents/Info.plist")
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          jq -e --arg v "v$version" '.tag_name == $v' draft.json >/dev/null
+          echo "ZIP=Lights-Action-$version.zip" >> "$GITHUB_ENV"
+
+      - name: Submit once or resume the existing Apple check
+        env:
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          SUBMISSION: ${{ inputs.submission }}
+        run: |
+          set -euo pipefail
+          auth=(--apple-id "$APPLE_ID" --team-id "$APPLE_TEAM_ID" --password "$APPLE_APP_SPECIFIC_PASSWORD")
+          if [[ -z "$SUBMISSION" ]]; then
+            xcrun notarytool submit signed.zip "${auth[@]}" --no-wait --output-format json > submitted.json
+            SUBMISSION=$(jq -er .id submitted.json)
+          fi
+          [[ "$SUBMISSION" =~ ^[a-fA-F0-9]{8}(-[a-fA-F0-9]{4}){3}-[a-fA-F0-9]{12}$ ]]
+          echo "Apple submission $SUBMISSION"
+          xcrun notarytool wait "$SUBMISSION" "${auth[@]}" --timeout 16m --no-progress --output-format json > result.json
+          jq -er .status result.json
+          jq -e '.status == "Accepted"' result.json >/dev/null
+          xcrun notarytool log "$SUBMISSION" log.json "${auth[@]}"
+          jq -e --arg sha "$EXPECTED" '.status == "Accepted" and .sha256 == $sha' log.json >/dev/null
+
+      - name: Attach and verify the Apple ticket
+        run: |
+          set -euo pipefail
+          app='unpacked/Lights Action.app'
+          xcrun stapler staple "$app"
+          xcrun stapler validate "$app"
+          codesign --verify --strict --deep "$app"
+          spctl --assess --type execute --verbose=2 "$app"
+          ditto -c -k --keepParent --sequesterRsrc "$app" "$ZIP"
+          ditto -x -k "$ZIP" verify
+          xcrun stapler validate 'verify/Lights Action.app'
+          codesign --verify --strict --deep 'verify/Lights Action.app'
+          shasum -a 256 "$ZIP"
+
+      - name: Return the verified ZIP to the same unpublished draft
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE" > current.json
+          jq -e --slurpfile orig draft.json '.draft and .tag_name == $orig[0].tag_name and [.assets[].id] == [$orig[0].assets[].id]' current.json >/dev/null
+          curl --fail --silent --show-error -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/zip' \
+            --data-binary "@$ZIP" "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE/assets?name=$ZIP" > uploaded.json
+          jq -e --arg sha "sha256:$(shasum -a 256 "$ZIP" | awk '{print $1}')" '.state == "uploaded" and .digest == $sha' uploaded.json >/dev/null
