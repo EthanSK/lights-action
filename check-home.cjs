@@ -14,6 +14,17 @@ module.exports=async function checkHome(browser,root,generate,offlineAudio) {
   await page.goto(root,{waitUntil:'networkidle'});
   const brand=await page.locator('#brand').innerText();
   assert.ok(brand);
+  const project=brand.toLowerCase().replaceAll(/,? /g,'-');
+  const repo='https://github.com/EthanSK/'+project;
+  const published='https://ethansk.github.io/'+project+'/';
+  async function checkLinks(path,card){
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),published+path);
+    assert.equal(await page.locator('meta[property="og:url"]').getAttribute('content'),published+path);
+    assert.equal(await page.locator('meta[property="og:image"]').getAttribute('content'),published+card);
+    const links=await page.locator('a[href^="https://github.com/EthanSK/"]').evaluateAll(list=>list.map(a=>a.href));
+    assert.ok(links.length && links.every(url=>url===repo||url.startsWith(repo+'/')),links);
+  }
+  await checkLinks('','card.png');
   assert.ok((await page.title()).startsWith(brand));
   assert.match(await page.locator('#section').textContent(),/^Smart picked Wave/);
   assert.equal(await page.locator('#play').getAttribute('aria-label'),'Play preview');
@@ -132,6 +143,7 @@ module.exports=async function checkHome(browser,root,generate,offlineAudio) {
   await page.goto(new URL('#sync',root).href);
   await page.waitForURL('**/studio.html#sync',{timeout:6000});
   assert.equal(await page.locator('.brand').innerText(),brand);
+  await checkLinks('studio.html','voice-card.png');
   assert.ok((await page.title()).startsWith(brand));
   for(const fragment of ['#demo','#music']){
     await page.goto(new URL(fragment,root).href,{waitUntil:'commit'});
@@ -142,7 +154,7 @@ module.exports=async function checkHome(browser,root,generate,offlineAudio) {
   await page.goto(root);
   assert.equal(await page.locator('#preview').isVisible(),false);
   assert.equal(await page.locator('#setup').isVisible(),true);
-  const download=page.locator('#setup a[href="https://github.com/EthanSK/mic-light/releases/latest"]');
+  const download=page.locator('#setup a[href="'+repo+'/releases/latest"]');
   assert.equal(await download.isVisible(),true);
   assert.match(await download.innerText(),/Download for Mac/);
   assert.deepEqual(errors,[]);

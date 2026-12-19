@@ -1,10 +1,10 @@
 # Lights Action
 
-[Get the Mac app](https://ethansk.github.io/mic-light/#setup) · [Try the music demo](https://ethansk.github.io/mic-light/) · [Try the voice demo](https://ethansk.github.io/mic-light/studio.html) · [Report a problem](https://github.com/EthanSK/mic-light/issues)
+[Get the Mac app](https://ethansk.github.io/lights-action/#setup) · [Try the music demo](https://ethansk.github.io/lights-action/) · [Try the voice demo](https://ethansk.github.io/lights-action/studio.html) · [Report a problem](https://github.com/EthanSK/lights-action/issues)
 
 Lights Action is an independent Mac app for Philips Hue. Play music on the Mac and let the lights follow it. Use Smart to follow changes within a song, Shuffle to pick a pattern for each song, or choose a pattern yourself. Add Microphone and AI voice lights for you and Codex. Avoid the demos and lighting effects if you’re sensitive to flashing lights.
 
-The app requires an Apple silicon Mac with macOS 15 or later. For Philips Hue, use a Hue Bridge and compatible colour lights. See [setup and availability](https://ethansk.github.io/mic-light/#setup) and [other lighting systems](https://ethansk.github.io/mic-light/#questions).
+The app requires an Apple silicon Mac with macOS 15 or later. For Philips Hue, use a Hue Bridge and compatible colour lights. See [setup and availability](https://ethansk.github.io/lights-action/#setup) and [other lighting systems](https://ethansk.github.io/lights-action/#questions).
 
 ## How the demos work
 
@@ -16,6 +16,6 @@ Both demos start muted and respect reduced motion. Neither uses a visitor's micr
 
 Run `npm ci`, then `npm run build`. The build bundles the studio, refreshes licences, social metadata and asset references, and retains the checked-in performance in a standalone checkout. When the app’s resources are available alongside the site, it reads the bundle name and regenerates the performance using synthetic band levels, the app’s patterns, Smart transitions and build-up logic. The app also generates the whole-beat cuts. Both demos interpolate between the app’s samples at ten-point Intensity intervals. Colours and lamp response times are illustrative. The application source is outside this repository.
 
-Serve `docs` with `python3 -m http.server 49184 --bind 127.0.0.1 -d docs`. With Chrome installed, run `npm test` in another terminal. Tests check responsive layouts, accessibility, controls, reduced motion, embeds and fallbacks. They also render both social cards. Run `node check.cjs https://ethansk.github.io/mic-light/` for a read-only check of the deployed site.
+Serve `docs` with `python3 -m http.server 49184 --bind 127.0.0.1 -d docs`. With Chrome installed, run `npm test` in another terminal. Tests check responsive layouts, accessibility, controls, reduced motion, embeds and fallbacks. They also render both social cards. Run `node check.cjs https://ethansk.github.io/lights-action/` for a read-only check of the deployed site.
 
 [Website licence](LICENSE) · [Scope and exclusions](LICENSING.md). The app has separate terms. The developer is responsible for the app and support. Philips and Signify do not sponsor or endorse it.
