@@ -1,14 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
   <defs>
-    <linearGradient id="rim" x2="0.45" y2="1">
-      <stop stop-color="#fff9dd"/><stop offset=".23" stop-color="#ea96cf"/>
-      <stop offset=".42" stop-color="#482e5d"/><stop offset=".62" stop-color="#180e29"/>
-      <stop offset=".88" stop-color="#69479d"/><stop offset="1" stop-color="#a2bdff"/>
-    </linearGradient>
-    <radialGradient id="lens" cx="46%" cy="37%" r="63%">
-      <stop stop-color="#a93276"/><stop offset=".55" stop-color="#48165d"/>
-      <stop offset=".83" stop-color="#251543"/><stop offset="1" stop-color="#100921"/>
-    </radialGradient>
     <linearGradient id="heat" gradientUnits="userSpaceOnUse" x1="3" y1="49" x2="125" y2="72">
       <stop stop-color="#ffca79"/><stop offset=".24" stop-color="#ff8b73"/>
       <stop offset=".48" stop-color="#ff51ad"/><stop offset=".73" stop-color="#be80ff"/>
@@ -18,19 +9,11 @@
       <stop stop-color="#ff7872"/><stop offset=".35" stop-color="#de3aab"/>
       <stop offset=".63" stop-color="#844bff"/><stop offset="1" stop-color="#5ec6ff"/>
     </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#fff4bc" stop-opacity=".95"/><stop offset=".3" stop-color="#ffc876" stop-opacity=".54"/>
+      <stop offset="1" stop-color="#ffc876" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <circle cx="64" cy="64" r="63" fill="url(#rim)"/>
-  <circle cx="64" cy="64" r="59" fill="#120a25"/>
-  <circle cx="64" cy="64" r="54" fill="url(#lens)" stroke="url(#heat)" stroke-width="3"/>
-  <g stroke="url(#heat)" stroke-opacity=".28" stroke-width="1.4">
-    <circle cx="64" cy="64" r="50"/>
-    <circle cx="64" cy="64" r="45"/>
-    <circle cx="64" cy="64" r="39"/>
-    <circle cx="64" cy="64" r="32"/>
-    <circle cx="64" cy="64" r="24"/>
-  </g>
-  <path stroke="#fff6eb" opacity=".64" stroke-width="2.1" stroke-linecap="round" d="M27 25A54 54 0 0 1 70 10"/>
-  <g transform="translate(9 9) scale(.86)">
   <path fill="url(#dusk)" d="M3 69C22 67 29 93 45 90C65 87 68 26 90 26C108 26 105 60 125 59C105 65 100 43 92 43C76 43 75 106 45 106C23 106 24 70 3 69Z"/>
   <g stroke-linecap="round">
     <path stroke="url(#heat)" stroke-width="3" d="M4 69C21 68 22 46 41 46C67 46 68 113 91 111C111 109 110 70 124 60"/>
@@ -39,5 +22,6 @@
     <path fill="url(#heat)" stroke="#200634" stroke-width="1.4" stroke-opacity=".32" d="M2 69C20 68 20 21 43 21C72 21 68 88 90 88C104 88 108 60 126 59C106 65 113 104 89 104C58 104 62 38 42 38C28 38 21 74 2 69Z"/>
     <path stroke="#fff8df" stroke-opacity=".66" stroke-width="2.3" d="M8 68C24 62 25 25 43 25C69 25 68 92 90 92C105 92 108 64 122 61"/>
   </g>
-  </g>
+  <circle cx="91" cy="22" r="22" fill="url(#light)"/>
+  <path fill="#fff8cc" d="M91 8C93 18 94 20 104 22C94 24 93 26 91 36C89 26 88 24 78 22C88 20 89 18 91 8Z"/>
 </svg>
