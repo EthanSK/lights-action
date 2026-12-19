@@ -142,6 +142,9 @@ module.exports=async function checkHome(browser,root,generate,offlineAudio) {
   await page.goto(root);
   assert.equal(await page.locator('#preview').isVisible(),false);
   assert.equal(await page.locator('#setup').isVisible(),true);
+  const download=page.locator('#setup a[href="https://github.com/EthanSK/mic-light/releases/latest"]');
+  assert.equal(await download.isVisible(),true);
+  assert.match(await download.innerText(),/Download for Mac/);
   assert.deepEqual(errors,[]);
   await page.close();
 };
