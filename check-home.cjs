@@ -126,7 +126,10 @@ module.exports=async function checkHome(browser,root,generate,offlineAudio) {
   for(const item of await page.locator('summary').all())await item.press('Enter');
   assert.equal(await page.locator('details:not([open])').count(),0);
   await checkLayout(375);
-  assert.deepEqual(requests.filter(url=>new URL(url).origin!==new URL(root).origin),[]);
+  // Only the shared footer comes from outside the local preview. — GPT-6.3 Astra
+  const footer=new URL('/agentic-system/footer.js',published).href;
+  assert.equal(await page.locator('[data-ethan-footer] + script').getAttribute('src'),footer);
+  assert.deepEqual(requests.filter(url=>new URL(url).origin!==new URL(root).origin && url!==footer),[]);
   if(generate){
     await page.setViewportSize({width:1200,height:630});
     await page.goto(root);

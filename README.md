@@ -2,9 +2,9 @@
 
 [Get the Mac app](https://ethansk.github.io/lights-action/#setup) · [Try the music demo](https://ethansk.github.io/lights-action/) · [Try the voice demo](https://ethansk.github.io/lights-action/studio.html) · [Report a problem](https://github.com/EthanSK/lights-action/issues)
 
-Lights Action is an independent Mac app for Philips Hue. Play music on the Mac and let the lights follow it. Use Smart to follow changes within a song, Shuffle to pick a pattern for each song, or choose a pattern yourself. Add Microphone and AI voice lights for you and Codex. Avoid the demos and lighting effects if you’re sensitive to flashing lights.
+Lights Action is an independent Mac app for Philips Hue. Play music on the Mac and let the lights follow it. Use Music rooms to choose a temporary room without switching speakers. Smooth fades, Dance adds travelling beat accents and Sharp switches immediately. Use Smart to follow changes within a song, Shuffle to pick a pattern for each song, or choose a pattern yourself. Add Microphone and AI voice lights for you and Codex. Avoid the demos and lighting effects if you’re sensitive to flashing lights.
 
-The app requires an Apple silicon Mac with macOS 15 or later. For Philips Hue, use a Hue Bridge and compatible colour lights. See [setup and availability](https://ethansk.github.io/lights-action/#setup) and [other lighting systems](https://ethansk.github.io/lights-action/#questions).
+The app requires an Apple silicon Mac with macOS 15 or later. Music and AI voice require [Soundpost](https://ethansk.github.io/soundpost/#build), a separate Mac app you build with Xcode. Enable Allow app connections in Soundpost and approve Lights Action when asked. For Philips Hue, use a Hue Bridge and compatible colour lights. See [setup and availability](https://ethansk.github.io/lights-action/#setup) and [other lighting systems](https://ethansk.github.io/lights-action/#questions).
 
 ## How the demos work
 

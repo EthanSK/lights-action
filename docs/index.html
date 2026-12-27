@@ -35,7 +35,7 @@ window.addEventListener('hashchange',openStudioLink);
 <meta name="twitter:image:alt" content="A record player and speakers beneath five colourful lights.">
 <!-- /generated -->
 <link rel="stylesheet" href="room.css?v=8e1b54c165f3">
-<script defer src="show.js?v=117c329158af"></script>
+<script defer src="show.js?v=e6445a03f219"></script>
 <script defer src="loop.js?v=45b7b56f4f8a"></script>
 <script defer src="player.js?v=c7c29839c368"></script>
 </head>
@@ -172,7 +172,7 @@ window.addEventListener('hashchange',openStudioLink);
       </div>
       <label class="choice" for="pattern"><span>Pattern</span><select id="pattern" aria-label="Pattern" title="Change how light moves between lamps."></select></label>
       <label class="cut" title="Jump between lights without fading. Uses the beat of the demo track.">
-        <input type="checkbox" title="Jump between lights without fading. Uses the beat of the demo track." id="cuts"> Cut on beats
+        <input type="checkbox" title="Jump between lights without fading. Uses the beat of the demo track." id="cuts"> Sharp
       </label>
       <div class="intensity"></div>
     </div>
@@ -194,7 +194,7 @@ window.addEventListener('hashchange',openStudioLink);
     </article>
     <article>
       <svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 31V18h10V7h11v24h10V18h11M3 7h3m35 24h4"/></svg>
-      <h3>Fade or cut</h3><p>Let colours flow from lamp to lamp, or turn on Cut on beats for sharp changes. On fast songs the app can skip beats to give the lights time to catch up.</p>
+      <h3>Choose the movement</h3><p>Smooth fades between lights. Dance sends a pulse around the room on strong beats and eases off in quiet parts. Sharp switches without fading.</p>
     </article>
     <article>
       <svg viewBox="0 0 48 38" aria-hidden="true"><path d="M3 21c8 0 7-15 14-15s7 26 14 26 6-15 14-15M3 31c10 0 12-9 18-9S34 6 45 6"/></svg>
@@ -206,25 +206,26 @@ window.addEventListener('hashchange',openStudioLink);
   <div>
     <p class="eyebrow">Setup</p>
     <h2 id="setup-title">What you’ll <em>need.</em></h2>
-    <p class="introtext">An Apple silicon Mac with macOS 15 or later. For Philips Hue, you’ll also need a Hue Bridge and at least one compatible colour light.</p>
+    <p class="introtext">An Apple silicon Mac with macOS 15 or later. Music and AI voice also need <a href="https://ethansk.github.io/soundpost/#build">Soundpost</a>, a separate app you build on your Mac with Xcode. For Philips Hue, you’ll also need a Hue Bridge and at least one compatible colour light.</p>
     <p class="availability"><a href="https://github.com/EthanSK/lights-action/releases/latest">Download for Mac on GitHub <span aria-hidden="true">↗</span></a></p>
     <p class="introtext">Under Assets, choose the Lights Action ZIP. Open it and drag Lights Action to Applications.</p>
   </div>
   <ol>
     <li><h3>Connect your lights</h3><p>Set up a room in the Hue app and turn on the lights you want to use. Connect your Mac to the same network as your bridge.</p></li>
     <li><h3>Pair the bridge</h3><p>Enter the bridge IP address from the Hue app in the Mac app’s setup. Press the round button on the bridge, then click Pair bridge. Allow Local Network access when asked.</p></li>
-    <li><h3>Choose a music app</h3><p>Choose your room. Under Music → Music apps, add the player you use on this Mac. Turn on Music, allow system audio access and play a song.</p></li>
+    <li><h3>Choose a music app</h3><p>Open Soundpost, turn on Allow app connections and approve Lights Action when asked. In Lights Action, add your player under Music → Music apps, choose a room and turn on Music.</p></li>
   </ol>
 </section>
 <section id="questions" class="split shell" aria-labelledby="faq-title">
   <div><p class="eyebrow">FAQ</p><h2 id="faq-title">A few <em>details.</em></h2></div>
   <div class="answers">
     <details><summary>What does this demo use?</summary><p>Five illustrated lamps follow a short original loop. The patterns use sample levels run through the app. Colours and lamp response times are illustrative. The demo starts muted and never accesses your music, microphone or bridge.</p></details>
+    <details><summary>Can I light another room without moving the sound?</summary><p>Yes. In Music rooms, choose a room under Until Music stops. Clear override returns to your saved choice. Turning Music off or quitting the app also clears it.</p></details>
     <details><summary>Do I need Spotify?</summary><p>No. Choose a music app that plays audio on this Mac. If your player sends playback directly to another device, the Mac app can’t hear it. Spotify can also tell the app when the song changes.</p></details>
     <details><summary>Can I use other lights?</summary><p>In setup, choose one lighting system at a time. There’s experimental support for <span id="other-lights">LIFX single-zone colour bulbs, Nanoleaf panels showing one solid colour and WLED with one solid RGB segment</span>. So far, these options have only been tested in a simulator.</p></details>
     <details><summary>What works offline?</summary><p>Music analysis and light control run locally. Keep your Mac and lights on the same network and play locally available music. Streaming, Codex Voice and optional Spotify track lookups need internet access.</p></details>
     <details><summary>What data leaves my Mac?</summary><p>The app sends lighting commands to your bridge or directly to your lights. Optional voice matching saves a voice profile on your Mac. Audio analysis happens on your Mac. If you enable ReccoBeats, the app sends the Spotify track ID to that service for tempo, energy and danceability. It doesn’t send audio.</p><p>This site uses no analytics or advertising cookies. The voice demo remembers a rendering setting in your browser. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a> hosts the site and logs IP addresses.</p></details>
-    <details><summary>What access do the voice lights need?</summary><p>Music works without either voice light. Microphone lighting needs microphone access. Filter Mac audio also needs system audio access. AI voice works with Codex for Mac. Start a Voice call and allow system audio and Accessibility access so the app can detect the call and follow replies.</p></details>
+    <details><summary>What access do the voice lights need?</summary><p>Music works without either voice light. Microphone lighting needs microphone access. Filter Mac audio also needs system audio access. For AI voice, allow Lights Action to use Soundpost, start a Codex Voice call and grant system audio and Accessibility access when asked.</p></details>
     <details><summary>Why aren’t my lights moving?</summary><p>Check that your lights are on, the right room and music app are selected, and lighting is running. In System Settings → Privacy &amp; Security, check Local Network and Screen &amp; System Audio Recording.</p><p><a href="https://github.com/EthanSK/lights-action/issues">Get help on GitHub</a>. Reports are public. Leave out bridge details, network addresses and recordings.</p></details>
   </div>
 </section>
