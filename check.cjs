@@ -124,7 +124,8 @@ assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false');
 assert.equal(await page.locator('.pool').count(),5);
 const sample=()=>page.locator('.pool').evaluateAll(ls=>ls.map(l=>l.getAttribute('style')));
 const ids=await picker.locator('option').evaluateAll(os=>os.map(o=>o.value));
-assert.equal(ids.length,12);
+assert.deepEqual(ids,await page.evaluate(()=>show.samples.map(s=>s.id)));
+assert.equal(ids.length,22);
 const frames=new Set();
 for(const id of ids){
  await picker.selectOption(id);
@@ -138,8 +139,8 @@ for(const id of ids){
  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true);
 }
 // Smart opens with Wave and diverges as this loop develops.
-assert.equal(frames.size,10);
-assert.equal(await page.evaluate(()=>new Set(show.samples.filter(s=>s.data).map(s=>s.data[show.intensities.indexOf(50)])).size),11);
+assert.equal(frames.size,ids.length-2);
+assert.equal(await page.evaluate(()=>new Set(show.samples.filter(s=>s.data).map(s=>s.data[show.intensities.indexOf(50)])).size),ids.length-1);
 assert.equal(await page.locator('#intensity').inputValue(),'50');
 const medium=await sample();
 await page.locator('#intensity').press('End');

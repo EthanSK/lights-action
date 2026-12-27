@@ -10,7 +10,7 @@ const output = new URL('show.js', docs);
 const check = process.argv.includes('--check');
 if (existsSync(new URL('music.mjs',engine))) {
   const {Rhythm} = await import(new URL('music.mjs',engine));
-  const {Director,styles} = await import(new URL('choreography.mjs',engine));
+  const {Director,SmartRotation,styles} = await import(new URL('choreography.mjs',engine));
   const {BuildUps} = await import(new URL('build-ups.mjs',engine));
   // Three passages of an original loop. One beat is half a second in the reference performance.
   const score = {beats:64, build:16, drop:24, reprise:48, rate:8, count:5, tempo:120,
@@ -20,7 +20,9 @@ if (existsSync(new URL('music.mjs',engine))) {
   const samples = styles.map(({id,title,detail}) => {
     assert.match(id,/^[a-z]+$/);
     if (id==='shuffle') return {id,title,detail};
-    const director = new Director();
+    // Keep the same draw on every build, so the preview can be replayed
+    // and checked against the Mac app. — GPT-6.3 Astra
+    const director = new Director(undefined,undefined,new SmartRotation(()=>.61));
     director.configure(id,0);
     const rhythm = new Rhythm();
     const lift = new BuildUps();
