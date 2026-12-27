@@ -119,7 +119,10 @@ module.exports=async function checkHome(browser,root,generate,offlineAudio) {
   await page.waitForSelector('#play[aria-label="Play preview"]');
   await page.locator('#sound').click();
   assert.equal(await page.locator('#sound').getAttribute('aria-pressed'),'false');
-  for(const control of await page.locator('button,select,input').all()){
+  // The shared site credits add their own dialog outside the music demo. — GPT-6.3 Astra
+  const controls=page.locator('main').locator('button,select,input');
+  assert.ok(await controls.count()>=6);
+  for(const control of await controls.all()){
     await control.hover();
     assert.ok(await control.getAttribute('title'));
   }
